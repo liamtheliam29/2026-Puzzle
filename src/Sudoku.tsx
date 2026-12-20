@@ -2,6 +2,10 @@ import { useState } from "react";
 import "./Sudoku.css";
 import { Puzzle } from "./Puzzle";
 
+type Board<T> = Array<Array<undefined | T>>;
+
+const startingBoardState: Board<number>;
+
 //assumed values between 0-8
 function blockToCoord(blockNum: number, cellNum: number) {
   return {
@@ -18,13 +22,13 @@ function validInput(inputVal: string): number | undefined {
   return numVal;
 }
 
-type Board<T> = Array<Array<undefined | T>>;
+function checkBoardState(virtBoard: Board<number>) {
 
-function checkBoardState(virtBoard: Board<number>);
+}
 
 export function Sudoku() {
   const [virtBoard, setVirtBoard] = useState<Board<number>>(
-    Array.from(Array(9)).map(() => Array.from(Array(9))),
+    // Array.from(Array(9)).map(() => Array.from(Array(9))),
   );
 
   return (
