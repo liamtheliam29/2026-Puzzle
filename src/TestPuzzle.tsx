@@ -1,5 +1,6 @@
 import React from "react";
 import { Puzzle } from "./Puzzle";
+// import wordlist from 'wordlist-english'; // ES Modules
 
 type TestPuzzleProps = {
   solve: (solution: string) => void;
@@ -12,6 +13,8 @@ type TestPuzzleProps = {
 export function TestPuzzle({ solve, solution, checkString }: TestPuzzleProps) {
   const isSolved = solution !== "";
   const [potentialSolition, setPotentialSolution] = React.useState("");
+  console.log(wordlist);
+  
   const [lastSolution, setLastSolutuion] = React.useState("");
   return (
     <Puzzle title="newTest" solution={solution}>
@@ -51,7 +54,7 @@ export function TestPuzzle({ solve, solution, checkString }: TestPuzzleProps) {
         {isSolved ? (
           <p>
             Congrats! You solved the puzzle! The answer is:{" "}
-            <em>{TEST_PUZZLE_SOLUTION}</em>
+            <em>{checkString}</em>
           </p>
         ) : undefined}
       </div>
