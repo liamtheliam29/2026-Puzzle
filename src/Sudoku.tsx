@@ -22,9 +22,8 @@ function validInput(inputVal: string): number | undefined {
   return numVal;
 }
 
-function checkBoardState(virtBoard: Board<number>) {
 
-}
+function checkBoardState(virtBoard: Board<number>) {}
 
 export function Sudoku() {
   const [virtBoard, setVirtBoard] = useState<Board<number>>(
