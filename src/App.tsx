@@ -8,6 +8,7 @@ import { TestPuzzle } from "./TestPuzzle";
 
 function App() {
   const [count, setCount] = useLocalStorage("count", 0);
+  const [solution, setSolution] = "donuts";
 
   return (
     <>
@@ -32,7 +33,7 @@ function App() {
       </p>
       <Sudoku />
       <p />
-      <TestPuzzle />
+      <TestPuzzle solution="hello" />
     </>
   );
 }
