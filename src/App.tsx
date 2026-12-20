@@ -16,7 +16,7 @@ function App() {
       <div className="card">
         <button onClick={() => setCount(count + 1)}>count is {count}</button>
       </div>
-      <Sudoku />
+      <Sudoku solution={sudokuSolution} solve={setSudokuSolution} />
       <p />
       <TestPuzzle solution={testPuzzleSolution} solve={setTestPuzzleSolution} />
     </>
