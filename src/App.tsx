@@ -1,3 +1,4 @@
+import React from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
@@ -8,7 +9,7 @@ import { TestPuzzle } from "./TestPuzzle";
 
 function App() {
   const [count, setCount] = useLocalStorage("count", 0);
-  const [solution, setSolution] = "donuts";
+  const [testPuzzleSolution, setTestPuzzleSolution] = React.useState("");
 
   return (
     <>
@@ -33,7 +34,7 @@ function App() {
       </p>
       <Sudoku />
       <p />
-      <TestPuzzle solution="hello" />
+      <TestPuzzle solution={testPuzzleSolution} solve={setTestPuzzleSolution} />
     </>
   );
 }
