@@ -10,6 +10,7 @@ import { TestPuzzle } from "./TestPuzzle";
 function App() {
   const [count, setCount] = useLocalStorage("count", 0);
   const [testPuzzleSolution, setTestPuzzleSolution] = React.useState("");
+  const [sudokuSolution, setSudokuSolution] = React.useState("");
 
   return (
     <>

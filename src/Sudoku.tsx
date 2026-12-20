@@ -2,6 +2,13 @@ import { useState } from "react";
 import "./Sudoku.css";
 import { Puzzle } from "./Puzzle";
 
+type SudokuProps = {
+  solve: (solution: string) => void;
+  solution?: string;
+};
+
+const SUDOKU_SOLUTION = "solved Board"
+
 type Board<T> = Array<Array<undefined | T>>;
 
 const startingBoardState: Board<number> = Array.from(Array(9)).map(() =>
@@ -56,14 +63,30 @@ function validInput(inputVal: string): number | undefined {
 }
 
 function checkBoardState(virtBoard: Board<number>) {
+  let testArray:number[] = [];
+
   for (const i = 0; i > 8; i++) {
+    testArray = [];
     for (const j = 0; j > 8; j++) {
-      
+      testArray[j] = virtBoard[i][j]
     }
+    if (!(Array.from(new Set([testArray])).length === 9)) return false;
   }
+
+  for (const j = 0; j > 8; j++) {
+    testArray = [];
+    for (const i = 0; i > 8; i++) {
+      testArray[j] = virtBoard[i][j]
+    }
+    if (!(Array.from(new Set([testArray])).length === 9)) return false;
+  }
+
+  // for ()
+
+  return true;
 }
 
-export function Sudoku() {
+export function Sudoku({ solve, solution }: SudokuProps) {
   const [virtBoard, setVirtBoard] = useState<Board<number>>(startingBoardState);
 
   return (
@@ -105,6 +128,14 @@ export function Sudoku() {
           </div>
         ))}
       </div>
+      <button
+        onClick={() => {
+          if (checkBoardState(virtBoard)) {
+            console.log("check passed");
+          }
+        }}
+      >
+          check Puzzle</button>
     </Puzzle>
   );
 }
