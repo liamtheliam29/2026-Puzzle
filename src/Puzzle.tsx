@@ -1,13 +1,28 @@
-import { PropsWithChildren } from "react";
+import type { PropsWithChildren } from "react";
+import "./Puzzle.css";
 
 interface PuzzleProps {
-  puzzleComplete: boolean;
+  title: string;
+  solution?: string;
 }
 
-export function Puzzle({ title, children }: PropsWithChildren<PuzzleProps>) {
+export function Puzzle({
+  title,
+  solution = "",
+  children,
+}: PropsWithChildren<PuzzleProps>) {
+  const puzzleComplete = solution !== "";
   return (
-    <details styles={{ color: "red" }}>
-      <summary>{title}</summary>
+    <details>
+      <summary>
+        <span className={puzzleComplete ? "complete" : ""}>{title}</span>
+        {puzzleComplete ? (
+          <>
+            {" "}
+            <span className="solution">{solution}</span>
+          </>
+        ) : undefined}
+      </summary>
       <div>{children}</div>
     </details>
   );

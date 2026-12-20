@@ -1,8 +1,12 @@
 import { Puzzle } from "./Puzzle";
 
-export function TestPuzzle() {
+type TestPuzzleProps = {
+  solution?: string;
+};
+
+export function TestPuzzle({ solution }: TestPuzzleProps) {
   return (
-    <Puzzle title="newTest">
+    <Puzzle title="newTest" solution={solution}>
       <div className="secret">
         <div id="message"></div>
         <div id="board"></div>

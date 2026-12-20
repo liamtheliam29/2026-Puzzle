@@ -22,9 +22,7 @@ function App() {
       <h1>Vite + React</h1>
       <Puzzle title="Puzzle #1">some default content</Puzzle>
       <div className="card">
-        <button onClick={() => setCount(count + 1)}>
-          count is {count}
-        </button>
+        <button onClick={() => setCount(count + 1)}>count is {count}</button>
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
         </p>
