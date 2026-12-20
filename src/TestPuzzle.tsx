@@ -4,11 +4,12 @@ import { Puzzle } from "./Puzzle";
 type TestPuzzleProps = {
   solve: (solution: string) => void;
   solution?: string;
+  checkString: string;
 };
 
-const TEST_PUZZLE_SOLUTION = "coding is hell";
 
-export function TestPuzzle({ solve, solution }: TestPuzzleProps) {
+
+export function TestPuzzle({ solve, solution, checkString }: TestPuzzleProps) {
   const isSolved = solution !== "";
   const [potentialSolition, setPotentialSolution] = React.useState("");
   const [lastSolution, setLastSolutuion] = React.useState("");
@@ -33,7 +34,7 @@ export function TestPuzzle({ solve, solution }: TestPuzzleProps) {
             type="submit"
             disabled={isSolved || potentialSolition === ""}
             onClick={() => {
-              if (potentialSolition === TEST_PUZZLE_SOLUTION) {
+              if (potentialSolition === checkString) {
                 solve(potentialSolition);
               } else {
                 setLastSolutuion(potentialSolition);

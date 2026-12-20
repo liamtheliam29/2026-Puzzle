@@ -9,7 +9,7 @@ function App() {
   const [count, setCount] = useLocalStorage("count", 0);
   const [sudokuSolution, setSudokuSolution] = React.useState("");
   // Puzzle Group 1 State
-  const [tps1, setTps1] = React.useState("");
+  const [tps1, setTps1] = useLocalStorage("testPuzzle1Key", "");
   const [tps2, setTps2] = React.useState("");
   const [tps3, setTps3] = React.useState("");
   // Puzzle Group 2 State
@@ -28,15 +28,15 @@ function App() {
       <Sudoku solution={sudokuSolution} solve={setSudokuSolution} />
       <p />
       {/* Puzzle Group 1: always available */}
-      <TestPuzzle solution={tps1} solve={setTps1} />
-      <TestPuzzle solution={tps2} solve={setTps2} />
-      <TestPuzzle solution={tps3} solve={setTps3} />
-      {/* Puzzle Group 2: always available */}
+      <TestPuzzle solution={tps1} solve={setTps1} checkString="donuts" />
+      <TestPuzzle solution={tps2} solve={setTps2} checkString="friend" />
+      <TestPuzzle solution={tps3} solve={setTps3} checkString="shield" />
+      {/* Puzzle Group 2: not always available */}
       {displayPuzzleGroup2 ? (
         <>
-          <TestPuzzle solution={tps4} solve={setTps4} />
-          <TestPuzzle solution={tps5} solve={setTps5} />
-          <TestPuzzle solution={tps6} solve={setTps6} />
+          <TestPuzzle solution={tps4} solve={setTps4} checkString="puzzle" />
+          <TestPuzzle solution={tps5} solve={setTps5} checkString="donuts" />
+          <TestPuzzle solution={tps6} solve={setTps6} checkString="donuts" />
         </>
       ) : undefined}
     </>

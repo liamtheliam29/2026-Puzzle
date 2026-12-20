@@ -54,13 +54,13 @@ function blockToCoord(blockNum: number, cellNum: number) {
   };
 }
 
-//assumed values between 0-8
-function coordToBlock(x: number, y: number) {
-  return {
-    blockNum: Math.floor(x / 3) * 3 + Math.floor(y / 3),
-    cellNum: (y % 3) + (x % 3) * 3,
-  };
-}
+// //assumed values between 0-8
+// function coordToBlock(x: number, y: number) {
+//   return {
+//     blockNum: Math.floor(x / 3) * 3 + Math.floor(y / 3),
+//     cellNum: (y % 3) + (x % 3) * 3,
+//   };
+// }
 
 function validInput(inputVal: string): number | undefined {
   const numVal = Number(inputVal);
@@ -79,18 +79,15 @@ function checkBoardState(virtBoard: Board<number>) {
       testArray[j] = virtBoard[i][j];
     }
     if (testArray.includes(undefined)) return false;
-    console.log(testArray);
-    
     if (!(Array.from(new Set(testArray)).length === 9)) return false;
   }
 
-  for (let j = 0; j < 9; j++) {
+  for (let i = 0; i < 9; i++) {
     testArray = [];
-    for (let i = 0; i < 9; i++) {
-      testArray[j] = virtBoard[i][j];
+    for (let j = 0; j < 9; j++) {
+      testArray[j] = virtBoard[j][i];
     }
     if (testArray.includes(undefined)) return false;
-    console.log(testArray);
     if (!(Array.from(new Set(testArray)).length === 9)) return false;
   }
 
@@ -101,7 +98,6 @@ function checkBoardState(virtBoard: Board<number>) {
       testArray[j] = virtBoard[x][y];
     }
     if (testArray.includes(undefined)) return false;
-    console.log(testArray);
     if (!(Array.from(new Set(testArray)).length === 9)) return false;
   }
 
@@ -113,7 +109,7 @@ export function Sudoku({ solve, solution }: SudokuProps) {
   const [virtBoard, setVirtBoard] = useState<Board<number>>(startingBoard);
 
   return (
-    <Puzzle title="Sudoku Puzzle">
+    <Puzzle title="Sudoku Puzzle" solution={solution}>
       <div className="sudokuBoard">
         {Array.from(Array(9)).map((_, blockIndex) => (
           <div className="sudokuBlock">
@@ -174,9 +170,8 @@ export function Sudoku({ solve, solution }: SudokuProps) {
       <button
         onClick={() => {
           if (checkBoardState(virtBoard)) {
-            console.log("check passed");
-          } else {
-            console.log("check Failed loser");
+            solve("solved!")
+            // console.log("check passed");
           }
         }}
       >
