@@ -20,7 +20,7 @@ function validInput(inputVal: string): number | undefined {
 
 type Board<T> = Array<Array<undefined | T>>;
 
-function checkBoardState(virtBoard: Board<number>);
+function checkBoardState(virtBoard: Board<number>) {}
 
 export function Sudoku() {
   const [virtBoard, setVirtBoard] = useState<Board<number>>(
