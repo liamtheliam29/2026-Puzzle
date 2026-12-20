@@ -87,44 +87,62 @@ function checkBoardState(virtBoard: Board<number>) {
 }
 
 export function Sudoku({ solve, solution }: SudokuProps) {
-  const [virtBoard, setVirtBoard] = useState<Board<number>>(startingBoardState);
+  const [startingBoard] = useState<Board<number>>(startingBoardState);
+  const [virtBoard, setVirtBoard] = useState<Board<number>>(startingBoard);
 
   return (
     <Puzzle title="Sudoku Puzzle">
       <div className="sudokuBoard">
         {Array.from(Array(9)).map((_, blockIndex) => (
           <div className="sudokuBlock">
-            {Array.from(Array(9)).map((_, cellIndex) => (
-              <div className="sudokuCell" id="sudokuCell">
-                <input
-                  className="sudokuNum"
-                  type="text"
-                  // inputmode="numeric"
-                  // pattern="[0-9]*"
-                  onChange={(e) => {
-                    const { x, y } = blockToCoord(blockIndex, cellIndex);
-                    // const newVal = Number(e.target.value);
-                    // console.log("Location: ", blockIndex, cellIndex);
-                    // console.log("Coordinates: ", x, y);
+            {Array.from(Array(9)).map((_, cellIndex) => {
+              const { x, y } = blockToCoord(blockIndex, cellIndex);
+              if (startingBoard[x][y]) {
+                // not editable
+                return (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {startingBoard[x][y]}
+                  </div>
+                );
+              }
+              return (
+                <div className="sudokuCell" id="sudokuCell">
+                  <input
+                    className="sudokuNum"
+                    type="text"
+                    // inputmode="numeric"
+                    // pattern="[0-9]*"
+                    onChange={(e) => {
+                      const { x, y } = blockToCoord(blockIndex, cellIndex);
+                      // const newVal = Number(e.target.value);
+                      // console.log("Location: ", blockIndex, cellIndex);
+                      // console.log("Coordinates: ", x, y);
 
-                    virtBoard[x][y] = validInput(e.target.value);
+                      virtBoard[x][y] = validInput(e.target.value);
 
-                    e.target.value = isNaN(virtBoard[x][y])
-                      ? ""
-                      : virtBoard[x][y];
+                      e.target.value = isNaN(virtBoard[x][y])
+                        ? ""
+                        : virtBoard[x][y];
 
-                    setVirtBoard(virtBoard);
+                      setVirtBoard(virtBoard);
 
-                    console.log(virtBoard);
-                  }}
-                  value={
-                    virtBoard[blockToCoord(blockIndex, cellIndex).x][
-                      blockToCoord(blockIndex, cellIndex).y
-                    ] //|| ""
-                  }
-                />
-              </div>
-            ))}
+                      console.log(virtBoard);
+                    }}
+                    value={
+                      virtBoard[blockToCoord(blockIndex, cellIndex).x][
+                        blockToCoord(blockIndex, cellIndex).y
+                      ] //|| ""
+                    }
+                  />
+                </div>
+              );
+            })}
           </div>
         ))}
       </div>
