@@ -54,6 +54,14 @@ function blockToCoord(blockNum: number, cellNum: number) {
   };
 }
 
+//assumed values between 0-8
+function coordToBlock(x: number, y: number) {
+  return {
+    blockNum: Math.floor(x / 3) * 3 + Math.floor(y / 3),
+    cellNum: (y % 3) + (x % 3) * 3,
+  };
+}
+
 function validInput(inputVal: string): number | undefined {
   const numVal = Number(inputVal);
   if (isNaN(numVal)) return undefined;
@@ -65,23 +73,37 @@ function validInput(inputVal: string): number | undefined {
 function checkBoardState(virtBoard: Board<number>) {
   let testArray:number[] = [];
 
-  for (const i = 0; i > 8; i++) {
+  for (let i = 0; i < 9; i++) {
     testArray = [];
-    for (const j = 0; j > 8; j++) {
-      testArray[j] = virtBoard[i][j]
+    for (let j = 0; j < 9; j++) {
+      testArray[j] = virtBoard[i][j];
     }
-    if (!(Array.from(new Set([testArray])).length === 9)) return false;
+    if (testArray.includes(undefined)) return false;
+    console.log(testArray);
+    
+    if (!(Array.from(new Set(testArray)).length === 9)) return false;
   }
 
-  for (const j = 0; j > 8; j++) {
+  for (let j = 0; j < 9; j++) {
     testArray = [];
-    for (const i = 0; i > 8; i++) {
-      testArray[j] = virtBoard[i][j]
+    for (let i = 0; i < 9; i++) {
+      testArray[j] = virtBoard[i][j];
     }
-    if (!(Array.from(new Set([testArray])).length === 9)) return false;
+    if (testArray.includes(undefined)) return false;
+    console.log(testArray);
+    if (!(Array.from(new Set(testArray)).length === 9)) return false;
   }
 
-  // for ()
+  for (let i = 0; i < 9; i++) {
+    testArray = [];
+    for (let j = 0; j < 9; j++) {
+      const { x, y } = blockToCoord(i, j)
+      testArray[j] = virtBoard[x][y];
+    }
+    if (testArray.includes(undefined)) return false;
+    console.log(testArray);
+    if (!(Array.from(new Set(testArray)).length === 9)) return false;
+  }
 
   return true;
 }
@@ -120,9 +142,12 @@ export function Sudoku({ solve, solution }: SudokuProps) {
                     // pattern="[0-9]*"
                     onChange={(e) => {
                       const { x, y } = blockToCoord(blockIndex, cellIndex);
+                      const { blockNum, cellNum } = coordToBlock(x, y);
                       // const newVal = Number(e.target.value);
                       // console.log("Location: ", blockIndex, cellIndex);
                       // console.log("Coordinates: ", x, y);
+                      // console.log("BlockVal: ", blockNum, cellNum);
+                      
 
                       virtBoard[x][y] = validInput(e.target.value);
 
@@ -150,6 +175,8 @@ export function Sudoku({ solve, solution }: SudokuProps) {
         onClick={() => {
           if (checkBoardState(virtBoard)) {
             console.log("check passed");
+          } else {
+            console.log("check Failed loser");
           }
         }}
       >
