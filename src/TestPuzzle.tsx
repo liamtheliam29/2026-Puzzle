@@ -13,7 +13,7 @@ type TestPuzzleProps = {
 export function TestPuzzle({ solve, solution, checkString }: TestPuzzleProps) {
   const isSolved = solution !== "";
   const [potentialSolition, setPotentialSolution] = React.useState("");
-  console.log(wordlist);
+  // console.log(wordlist);
   
   const [lastSolution, setLastSolutuion] = React.useState("");
   return (

@@ -1,0 +1,15 @@
+.wordleBoard {
+  display: grid;
+  border: 3px solid black;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+}
+
+.wordleCell {
+  border: 1px solid white;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 50px;
+}

@@ -3,12 +3,14 @@ import "./App.css";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Puzzle } from "./Puzzle";
 import { Sudoku } from "./Sudoku";
+import { Wordle } from "./Wordle";
 import { TestPuzzle } from "./TestPuzzle";
 
 function App() {
   const [count, setCount] = useLocalStorage("count", 0);
   const [sudokuSolution, setSudokuSolution] = React.useState("");
   // Puzzle Group 1 State
+  const [word1, setWord1] = useLocalStorage("wordle1Key", "");
   const [tps1, setTps1] = useLocalStorage("testPuzzle1Key", "");
   const [tps2, setTps2] = React.useState("");
   const [tps3, setTps3] = React.useState("");
@@ -28,6 +30,7 @@ function App() {
       <Sudoku solution={sudokuSolution} solve={setSudokuSolution} />
       <p />
       {/* Puzzle Group 1: always available */}
+      <Wordle solution={word1} solve={setWord1} checkString="butter" />
       <TestPuzzle solution={tps1} solve={setTps1} checkString="donuts" />
       <TestPuzzle solution={tps2} solve={setTps2} checkString="friend" />
       <TestPuzzle solution={tps3} solve={setTps3} checkString="shield" />
