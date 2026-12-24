@@ -9,7 +9,7 @@ type WordleProps = {
   checkString: string;
 };
 
-
+let wordleBoardWord: string;
 
 export function Wordle({ solve, solution, checkString }: WordleProps) {
   const isSolved = solution !== "";
@@ -20,15 +20,11 @@ export function Wordle({ solve, solution, checkString }: WordleProps) {
   return (
     <Puzzle title="Wordle" solution={solution}>
       <div className="wordleBoard">
-        {Array.from(Array(5)).map((_, rowIndex) => 
-          Array.from(Array(6)).map((_, colIndex) => (
-            return (
-              <div className="wordleCell">
+        {/* {Array.from(wordleBoardWord).map((letter) => (
+          <div className="wordleCell">
 
-              </div>
-            );
-        ))
-        )}
+          </div>
+        ))} */}
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>

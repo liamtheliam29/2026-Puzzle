@@ -7,7 +7,7 @@ type SudokuProps = {
   solution?: string;
 };
 
-const SUDOKU_SOLUTION = "solved Board"
+const SUDOKU_SOLUTION = "solved Board";
 
 type Board<T> = Array<Array<undefined | T>>;
 
@@ -71,7 +71,7 @@ function validInput(inputVal: string): number | undefined {
 }
 
 function checkBoardState(virtBoard: Board<number>) {
-  let testArray:number[] = [];
+  let testArray: number[] = [];
 
   for (let i = 0; i < 9; i++) {
     testArray = [];
@@ -94,7 +94,7 @@ function checkBoardState(virtBoard: Board<number>) {
   for (let i = 0; i < 9; i++) {
     testArray = [];
     for (let j = 0; j < 9; j++) {
-      const { x, y } = blockToCoord(i, j)
+      const { x, y } = blockToCoord(i, j);
       testArray[j] = virtBoard[x][y];
     }
     if (testArray.includes(undefined)) return false;
@@ -143,7 +143,6 @@ export function Sudoku({ solve, solution }: SudokuProps) {
                       // console.log("Location: ", blockIndex, cellIndex);
                       // console.log("Coordinates: ", x, y);
                       // console.log("BlockVal: ", blockNum, cellNum);
-                      
 
                       virtBoard[x][y] = validInput(e.target.value);
 
@@ -170,12 +169,13 @@ export function Sudoku({ solve, solution }: SudokuProps) {
       <button
         onClick={() => {
           if (checkBoardState(virtBoard)) {
-            solve("solved!")
+            solve("solved!");
             // console.log("check passed");
           }
         }}
       >
-          check Puzzle</button>
+        check Puzzle
+      </button>
     </Puzzle>
   );
 }
