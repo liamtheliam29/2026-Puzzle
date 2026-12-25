@@ -1,0 +1,39 @@
+.skyscraper-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    /* aspect-ratio: 1/1; */
+}
+
+.skyscraper-outer-cells {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 2rem;
+    aspect-ratio: 1/1;
+    /* max-width: 50px; */
+    border: 2px green solid;
+}
+
+.skyscraper-inner-cells {
+    border: 2px black solid;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1/1;
+    /* max-width: 50px; */
+    display: flex;
+    font-size: 2rem;
+}
+
+.skyscraper-input-cells {
+    justify-content: center;
+    aspect-ratio: 1/1;
+    max-width: 50px;
+    text-align: center;
+    font-size: 2rem;
+    /* width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0; */
+}

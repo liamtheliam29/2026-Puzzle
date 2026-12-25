@@ -1,4 +1,4 @@
-.wordleBoard {
+/* .wordleBoard {
   display: grid;
   border: 3px solid black;
   grid-template-columns: repeat(6, 1fr);
@@ -12,4 +12,49 @@
   align-items: center;
   justify-content: center;
   max-width: 50px;
+} */
+
+.wordle-board {
+  display: flex;
+  flex-flow: column;
+  gap: 7px;
+  border: 4px black solid;
+  padding: 10px;
+}
+
+.wordle-row {
+  display: flex;
+  justify-content: center;
+  flex-flow: row;
+  gap: 7px;
+}
+
+.wordle-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  width: 2rem;
+  height: 2rem;
+  border: 2px black solid;
+  transition: all 250ms;
+}
+
+.tile-empty {
+  background-color: white;
+}
+
+.tile-not-used {
+  background-color: rgb(50, 50, 50);
+  color: white;
+}
+
+.tile-correct-position {
+  background-color: rgb(3, 217, 99);
+}
+
+.tile-incorrect-position {
+  background-color: rgb(255, 225, 0);
 }
