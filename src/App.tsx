@@ -6,6 +6,7 @@ import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Wordle } from "./Wordle";
 import { TestPuzzle } from "./TestPuzzle";
 import { Skyscraper } from "./Skyscraper";
+import type { Board } from "./types";
 
 function App() {
   // const [count, setCount] = useLocalStorage("count", 0);
@@ -17,7 +18,7 @@ function App() {
   const [word3, setWord3] = useLocalStorage("wordle3Key", "");
   const [word4, setWord4] = useLocalStorage("wordle4Key", "");
   const [word5, setWord5] = useLocalStorage("wordle5Key", "");
-  const [sky1, setSky1] = useLocalStorage("sky1Key", "");
+  const [sky1, setSky1] = useLocalStorage<"" | Board<number>>("sky1Key", "");
   const [tps1, setTps1] = useLocalStorage("testPuzzle1Key", "");
   // Puzzle Group 2 State
   const [tps4, setTps4] = React.useState("");
