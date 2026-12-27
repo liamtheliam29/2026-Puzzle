@@ -41,16 +41,17 @@ function App() {
       <Wordle solution={wordSample} solve={setWordSample} checkString="butter" title="Sample Wordle Puzzle" />
       <br />This is some text that will rhyme. I would make it work, but I dont have the time. <br /><br />
       <input
-        // disabled={isSolved}
-        // type="text"
-        // onChange={({ target: { value } }) => {
-        //   setPotentialSolution(value);
-        // }}
-        // value={potentialSolition}
+        type="text"
+        onChange={({ target: { value } }) => {
+          setPuzzleIntroSolution(value);
+        }}
+        value={puzzleIntroSolution}
       />
       <button
         onClick={() => {
-          // if ()
+          if (puzzleIntroSolution === "hello") {
+            setPuzzleIntro("Solved")
+          }
         }}
       />
       {/* Display step 1 of the puzzle */}
