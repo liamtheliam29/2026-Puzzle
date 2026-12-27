@@ -6,17 +6,19 @@ type TestPuzzleProps = {
   solve: (solution: string) => void;
   solution?: string;
   checkString: string;
+  title: string;
+  message: string;
 };
 
-export function TestPuzzle({ solve, solution, checkString }: TestPuzzleProps) {
+export function TestPuzzle({ solve, solution, checkString, title, message }: TestPuzzleProps) {
   const isSolved = solution !== "";
   const [potentialSolition, setPotentialSolution] = React.useState("");
   // console.log(wordlist);
 
   const [lastSolution, setLastSolutuion] = React.useState("");
   return (
-    <Puzzle title="newTest" solution={solution}>
-      <p>(Pretend there's a wordle here or whatever)</p>
+    <Puzzle title={title} solution={solution}>
+      <p>{message}</p>
       <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
         <label style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
           <span>Guess the word!</span>

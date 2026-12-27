@@ -5,7 +5,7 @@ export function SpinningTree() {
   return (
     <div className="wrapper">
       <img className="image" src={tree} />
-      <h2 className="message">congrats you won!</h2>
+      <h2 className="message">congarts you won!</h2>
     </div>
   )
 }

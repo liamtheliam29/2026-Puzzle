@@ -8,26 +8,8 @@ type SkyscraperProps = {
   solve: (solution: Board<number>) => void;
   solution?: Board<number>;
   title: string;
+  startingBoard: Board<number>;
 };
-
-// type Board<T> = Array<Array<undefined | T>>;
-
-const startingBoardState: Board<number> = Array.from(Array(8)).map(() =>
-  Array.from(Array(8)),
-);
-
-startingBoardState[0][2] = 4;
-startingBoardState[0][3] = 3;
-startingBoardState[0][4] = 3;
-startingBoardState[1][0] = 3;
-startingBoardState[2][2] = 4;
-startingBoardState[2][7] = 2;
-startingBoardState[3][7] = 4;
-startingBoardState[4][0] = 2;
-startingBoardState[5][7] = 5;
-startingBoardState[6][6] = 2;
-startingBoardState[7][2] = 1;
-startingBoardState[7][5] = 4;
 
 function validInput(inputVal: string): number | undefined {
   const numVal = Number(inputVal);
@@ -71,9 +53,9 @@ function checkBoardState(virtBoard: Board<number>) {
   return true;
 }
 
-export function Skyscraper({ solve, solution, title }: SkyscraperProps) {
+export function Skyscraper({ solve, solution, title, startingBoard: startingBoardProp }: SkyscraperProps) {
     const solved = !(typeof solution === "string" && solution === ""); 
-  const [startingBoard] = useState<Board<number>>(startingBoardState);
+  const [startingBoard] = useState<Board<number>>(startingBoardProp);
   const [virtBoard, setVirtBoard] = useState<Board<number>>(solved ? solution as Board<number> : startingBoard.slice(1, 7).map(row => row.slice(1, 7)));
 
   return (
