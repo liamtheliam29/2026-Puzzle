@@ -12,8 +12,8 @@ type SkyscraperProps = {
 
 // type Board<T> = Array<Array<undefined | T>>;
 
-const startingBoardState: Board<number> = Array.from(Array(9)).map(() =>
-  Array.from(Array(9)),
+const startingBoardState: Board<number> = Array.from(Array(8)).map(() =>
+  Array.from(Array(8)),
 );
 
 startingBoardState[0][2] = 4;
