@@ -1,7 +1,7 @@
 import React from "react";
 
 async function getWords() {
-  const resp = await fetch("/words-len-6.txt");
+  const resp = await fetch("/2026-Puzzle/words-len-6.txt");
   const words = await resp.text();
   //  console.log(words);
   return words.split("\n");
