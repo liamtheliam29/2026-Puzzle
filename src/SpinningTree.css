@@ -1,0 +1,37 @@
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.wrapper {
+  width: 100%;
+  margin: 32px;;
+  position: relative;
+  isolation: isolate;
+  height: 250px;
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wrapper {
+    animation: spin forwards linear infinite 10s;
+  }  
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 125px);
+  width: 250px;
+  height: 250px;
+}
+
+.message {
+  position: absolute;
+  text-align: center;
+  width: 100px;
+  top: 25%;
+  left: calc(50% - 50px);
+  color: rgb(165, 133, 255);
+}
