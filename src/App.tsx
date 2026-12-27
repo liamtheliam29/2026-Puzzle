@@ -13,7 +13,7 @@ function App() {
   // const [sudokuSolution, setSudokuSolution] = React.useState("");
 
   const [puzzleIntro, setPuzzleIntro] = useLocalStorage("puzzleIntroKey", "");
-  const [puzzleIntroSolution, setPuzzleIntroSolution] = useLocalStorage("puzzleIntroSolutionKey", "")
+  const [puzzleIntroSolution, setPuzzleIntroSolution] = React.useState("");
   const [puzzleEnd, setPuzzleEnd] = useLocalStorage("puzzleEndKey", "");
   
   // Puzzle Group 1 State
@@ -32,28 +32,46 @@ function App() {
   const [tps6, setTps6] = React.useState("");
 
   // Puzzle Group Unlock States
+  const displaySamplePuzzle = puzzleIntro !== "";
   const displayPuzzleGroup1 = wordSample !== "" && puzzleIntro !== "";
   const displayPuzzleGroup2 = word1 !== "" && word2 !== "" && word3 !== "" && word4 !== "" && word5 !== "" && word6 !== "";
   const displayPuzzleGroup3 = word1 !== "" && word2 !== "" && word3 !== "" && word4 !== "" && word5 !== "";
 
   return (
     <>
-      <Wordle solution={wordSample} solve={setWordSample} checkString="butter" title="Sample Wordle Puzzle" />
-      <br />This is some text that will rhyme. I would make it work, but I dont have the time. <br /><br />
-      <input
-        type="text"
-        onChange={({ target: { value } }) => {
-          setPuzzleIntroSolution(value);
-        }}
-        value={puzzleIntroSolution}
-      />
-      <button
-        onClick={() => {
-          if (puzzleIntroSolution === "hello") {
-            setPuzzleIntro("Solved")
-          }
-        }}
-      />
+      <h1>2026 Puzzle</h1>
+      <p>This is some text that will rhyme. I would make it work, but I dont have the time. </p>
+      
+      {displaySamplePuzzle ? (
+        <>
+          <p>Surely you know how this works, </p>
+          <Wordle solution={wordSample} solve={setWordSample} checkString="butter" title="Sample Wordle Puzzle" />
+        </>
+      ) : (
+        <>
+          <div style={{display: "flex", flexFlow: "column", gap: "1rem"}}>
+            <input
+              type="text"
+              onChange={({ target: { value } }) => {
+                setPuzzleIntroSolution(value);
+              }}
+              value={puzzleIntroSolution}
+            />
+            <button
+              onClick={() => {
+                if (puzzleIntroSolution.toLocaleLowerCase() === "hello") {
+                  setPuzzleIntro("Solved")
+                }
+              }}
+              style={{
+              border: "2px black solid",
+              }}
+            >
+            Start The Puzzle!
+            </button>
+          </div>
+      </>
+      )}
       {/* Display step 1 of the puzzle */}
       {displayPuzzleGroup1 ? (
         <>
