@@ -8,7 +8,7 @@ import { TestPuzzle } from "./TestPuzzle";
 import { Skyscraper } from "./Skyscraper";
 import type { Board } from "./types";
 import { SpinningTree } from "./SpinningTree";
-import { skyscraperBoard1, skyscraperBoard2 } from "./SkyscraperBoards";
+import { skyscraperBoard1, skyscraperBoard2, skyscraperBoard5 } from "./SkyscraperBoards";
 
 function App() {
   // const [count, setCount] = useLocalStorage("count", 0);
@@ -103,7 +103,7 @@ function App() {
             - The numbers you fill in the cells represent the height of the buildings<br />
             - Sudoku rules apply: every row/column should have 1-6 no repeats<br />
           </p>
-          <Skyscraper solution={sky1} solve={setSky1} title="Skyscraper #1" startingBoard={skyscraperBoard1}/>
+          <Skyscraper solution={sky1} solve={setSky1} title="Skyscraper #1" startingBoard={skyscraperBoard5}/>
           <Skyscraper solution={sky2} solve={setSky2} title="Skyscraper #2" startingBoard={skyscraperBoard2}/>
           {/* <Skyscraper solution={sky3} solve={setSky3} title="Skyscraper" startingBoard={skyscraperBoard3}/> */}
           {/* <Sudoku solution={sudokuSolution} solve={setSudokuSolution} /> */}
@@ -115,15 +115,15 @@ function App() {
         <>
           <p>Now it is time for the finale. This may take a while so no need to dilly-dally.</p>
           
-          <TestPuzzle solution={tps1} solve={setTps1} checkString="red" title="Lock 1" message="The first solution that follows this puzzle's theme." />
+          <TestPuzzle solution={tps1} solve={setTps1} checkString="red" title="Lock 1" message="Half of the first solution. It follows this puzzle's theme." />
           {displayLock2 ? (
-            <TestPuzzle solution={tps2} solve={setTps2} checkString="green" title="Lock 2" message="Broadly, don't make me spell it out for you."/>
+            <TestPuzzle solution={tps2} solve={setTps2} checkString="green" title="Lock 2" message="Don't make me spell it out for you section by section."/>
           ) : undefined }
           {displayLock3 ? (
-            <TestPuzzle solution={tps3} solve={setTps3} checkString="canoe" title="Lock 3" message="Use your previous solutions: S#1 | 4 (extra hint: boat without copper and tin)"/>
+            <TestPuzzle solution={tps3} solve={setTps3} checkString="canoe" title="Lock 3" message="Combine the sections: [S#1 - W#5] on 2. (Extra hint: running in a different languade"/>
           ) : undefined }
           {displayLock4 ? (
-            <TestPuzzle solution={tps4} solve={setTps4} checkString="hooray" title="Lock 4" message="S#2 | 4"/>
+            <TestPuzzle solution={tps4} solve={setTps4} checkString="hooray" title="Lock 4" message="[S#2] on 4"/>
           ) : undefined }
         </>
       ) : undefined}
